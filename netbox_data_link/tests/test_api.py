@@ -6,6 +6,8 @@ plugin ships no GraphQL type yet. Each per-device singleton is OneToOne to dcim.
 each per-port override is OneToOne to dcim.Interface, so every created object needs a fresh
 device/interface."""
 
+import unittest
+
 from dcim.models import Interface
 from utilities.testing import APIViewTestCases, create_test_device
 from netbox_data_link.models import (
@@ -25,7 +27,16 @@ class _CRUD(
     APIViewTestCases.UpdateObjectViewTestCase,
     APIViewTestCases.DeleteObjectViewTestCase,
 ):
-    pass
+    # Plugin API views register under the `plugins-api:<app_label>-api` namespace; without this
+    # override the test base reverses `<app_label>-api:…` (no `plugins-api` prefix) and every test
+    # fails with NoReverseMatch. See utilities/testing/api.py.
+    view_namespace = "plugins-api:netbox_data_link"
+
+    @classmethod
+    def setUpClass(cls):
+        if cls is _CRUD:
+            raise unittest.SkipTest("abstract API test base")
+        super().setUpClass()
 
 
 def _devices(prefix, count):
