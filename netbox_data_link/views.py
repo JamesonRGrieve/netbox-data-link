@@ -1,9 +1,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 from netbox.views import generic
 from . import filtersets, forms, models, tables
+from .detail import GenericDetailView
 
 
-class STPConfigView(generic.ObjectView):
+class STPConfigView(GenericDetailView):
     queryset = models.STPConfig.objects.all()
 
 
@@ -28,7 +29,7 @@ class STPConfigBulkDeleteView(generic.BulkDeleteView):
     table = tables.STPConfigTable
 
 
-class STPInterfaceView(generic.ObjectView):
+class STPInterfaceView(GenericDetailView):
     queryset = models.STPInterface.objects.all()
 
 
@@ -53,7 +54,7 @@ class STPInterfaceBulkDeleteView(generic.BulkDeleteView):
     table = tables.STPInterfaceTable
 
 
-class LLDPConfigView(generic.ObjectView):
+class LLDPConfigView(GenericDetailView):
     queryset = models.LLDPConfig.objects.all()
 
 
@@ -78,7 +79,7 @@ class LLDPConfigBulkDeleteView(generic.BulkDeleteView):
     table = tables.LLDPConfigTable
 
 
-class LLDPInterfaceView(generic.ObjectView):
+class LLDPInterfaceView(GenericDetailView):
     queryset = models.LLDPInterface.objects.all()
 
 
@@ -103,7 +104,7 @@ class LLDPInterfaceBulkDeleteView(generic.BulkDeleteView):
     table = tables.LLDPInterfaceTable
 
 
-class DHCPSnoopingConfigView(generic.ObjectView):
+class DHCPSnoopingConfigView(GenericDetailView):
     queryset = models.DHCPSnoopingConfig.objects.all()
 
 
@@ -128,7 +129,7 @@ class DHCPSnoopingConfigBulkDeleteView(generic.BulkDeleteView):
     table = tables.DHCPSnoopingConfigTable
 
 
-class DHCPSnoopingInterfaceView(generic.ObjectView):
+class DHCPSnoopingInterfaceView(GenericDetailView):
     queryset = models.DHCPSnoopingInterface.objects.all()
 
 
