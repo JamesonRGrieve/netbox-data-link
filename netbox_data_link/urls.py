@@ -7,14 +7,10 @@ urlpatterns = [
     # STP configs
     path("stp-configs/", views.STPConfigListView.as_view(), name="stpconfig_list"),
     path("stp-configs/add/", views.STPConfigEditView.as_view(), name="stpconfig_add"),
-    path(
-        "stp-configs/delete/", views.STPConfigBulkDeleteView.as_view(), name="stpconfig_bulk_delete"
-    ),
+    path("stp-configs/delete/", views.STPConfigBulkDeleteView.as_view(), name="stpconfig_bulk_delete"),
     path("stp-configs/<int:pk>/", views.STPConfigView.as_view(), name="stpconfig"),
     path("stp-configs/<int:pk>/edit/", views.STPConfigEditView.as_view(), name="stpconfig_edit"),
-    path(
-        "stp-configs/<int:pk>/delete/", views.STPConfigDeleteView.as_view(), name="stpconfig_delete"
-    ),
+    path("stp-configs/<int:pk>/delete/", views.STPConfigDeleteView.as_view(), name="stpconfig_delete"),
     path(
         "stp-configs/<int:pk>/changelog/",
         ObjectChangeLogView.as_view(),

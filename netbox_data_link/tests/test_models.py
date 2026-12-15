@@ -98,9 +98,7 @@ class LLDPConfigModelTest(TestCase):
     def test_one_config_per_device(self):
         LLDPConfig.objects.create(device=self.device)
         with self.assertRaises(IntegrityError), transaction.atomic():
-            LLDPConfig.objects.create(
-                device=self.device, admin_status=LLDPAdminStatusChoices.TX_ONLY
-            )
+            LLDPConfig.objects.create(device=self.device, admin_status=LLDPAdminStatusChoices.TX_ONLY)
 
 
 class LLDPInterfaceModelTest(TestCase):
@@ -110,21 +108,15 @@ class LLDPInterfaceModelTest(TestCase):
         cls.iface = _make_interface(cls.device, "ge-0/0/1")
 
     def test_create_str_url_color(self):
-        li = LLDPInterface.objects.create(
-            interface=self.iface, admin_status=LLDPAdminStatusChoices.TX_ONLY
-        )
+        li = LLDPInterface.objects.create(interface=self.iface, admin_status=LLDPAdminStatusChoices.TX_ONLY)
         self.assertEqual(str(li), f"LLDP: {self.iface}")
         self.assertIn("/plugins/data-link/lldp-interfaces/", li.get_absolute_url())
         self.assertEqual(li.get_admin_status_color(), "orange")
 
     def test_one_override_per_interface(self):
-        LLDPInterface.objects.create(
-            interface=self.iface, admin_status=LLDPAdminStatusChoices.RX_ONLY
-        )
+        LLDPInterface.objects.create(interface=self.iface, admin_status=LLDPAdminStatusChoices.RX_ONLY)
         with self.assertRaises(IntegrityError), transaction.atomic():
-            LLDPInterface.objects.create(
-                interface=self.iface, admin_status=LLDPAdminStatusChoices.DISABLED
-            )
+            LLDPInterface.objects.create(interface=self.iface, admin_status=LLDPAdminStatusChoices.DISABLED)
 
 
 class DHCPSnoopingConfigModelTest(TestCase):

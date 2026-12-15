@@ -13,9 +13,7 @@ from ..models import (
 
 
 class STPConfigSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(
-        view_name="plugins-api:netbox_data_link-api:stpconfig-detail"
-    )
+    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_data_link-api:stpconfig-detail")
     device = DeviceSerializer(nested=True)
 
     class Meta:
@@ -37,9 +35,7 @@ class STPConfigSerializer(NetBoxModelSerializer):
 
 
 class STPInterfaceSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(
-        view_name="plugins-api:netbox_data_link-api:stpinterface-detail"
-    )
+    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_data_link-api:stpinterface-detail")
     interface = InterfaceSerializer(nested=True)
 
     class Meta:
@@ -62,9 +58,7 @@ class STPInterfaceSerializer(NetBoxModelSerializer):
 
 
 class LLDPConfigSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(
-        view_name="plugins-api:netbox_data_link-api:lldpconfig-detail"
-    )
+    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_data_link-api:lldpconfig-detail")
     device = DeviceSerializer(nested=True)
 
     class Meta:
@@ -86,9 +80,7 @@ class LLDPConfigSerializer(NetBoxModelSerializer):
 
 
 class LLDPInterfaceSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(
-        view_name="plugins-api:netbox_data_link-api:lldpinterface-detail"
-    )
+    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_data_link-api:lldpinterface-detail")
     interface = InterfaceSerializer(nested=True)
 
     class Meta:
@@ -108,9 +100,7 @@ class LLDPInterfaceSerializer(NetBoxModelSerializer):
 
 
 class DHCPSnoopingConfigSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(
-        view_name="plugins-api:netbox_data_link-api:dhcpsnoopingconfig-detail"
-    )
+    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_data_link-api:dhcpsnoopingconfig-detail")
     device = DeviceSerializer(nested=True)
 
     class Meta:

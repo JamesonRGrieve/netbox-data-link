@@ -18,9 +18,7 @@ __version__ = "0.0.1"
 class NetBoxDataLinkConfig(PluginConfig):
     name = "netbox_data_link"
     verbose_name = "NetBox Data Link"
-    description = (
-        "Native SoT for switch data-link (L2) control-plane features: STP, LLDP, DHCP snooping"
-    )
+    description = "Native SoT for switch data-link (L2) control-plane features: STP, LLDP, DHCP snooping"
     version = __version__
     author = "Jameson"
     base_url = "data-link"

@@ -44,10 +44,7 @@ def _devices(prefix, count):
 
 
 def _interfaces(device, prefix, count):
-    return [
-        Interface.objects.create(device=device, name=f"{prefix}{i}", type="1000base-t")
-        for i in range(count)
-    ]
+    return [Interface.objects.create(device=device, name=f"{prefix}{i}", type="1000base-t") for i in range(count)]
 
 
 class STPConfigAPITest(_CRUD):
@@ -121,9 +118,7 @@ class LLDPInterfaceAPITest(_CRUD):
     def setUpTestData(cls):
         device = create_test_device("LLDPI-SW")
         existing = _interfaces(device, "ex", 3)
-        LLDPInterface.objects.bulk_create(
-            [LLDPInterface(interface=i, admin_status="enabled") for i in existing]
-        )
+        LLDPInterface.objects.bulk_create([LLDPInterface(interface=i, admin_status="enabled") for i in existing])
         fresh = _interfaces(device, "new", 3)
         cls.create_data = [
             {"interface": fresh[0].pk, "admin_status": "tx_only"},
@@ -158,9 +153,7 @@ class DHCPSnoopingInterfaceAPITest(_CRUD):
     def setUpTestData(cls):
         device = create_test_device("DHCPI-SW")
         existing = _interfaces(device, "ex", 3)
-        DHCPSnoopingInterface.objects.bulk_create(
-            [DHCPSnoopingInterface(interface=i) for i in existing]
-        )
+        DHCPSnoopingInterface.objects.bulk_create([DHCPSnoopingInterface(interface=i) for i in existing])
         fresh = _interfaces(device, "new", 3)
         cls.create_data = [
             {"interface": fresh[0].pk, "trusted": True},

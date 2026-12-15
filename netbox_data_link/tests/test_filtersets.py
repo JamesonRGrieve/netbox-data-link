@@ -38,19 +38,13 @@ class STPConfigFilterSetTest(TestCase):
         STPConfig.objects.create(device=cls.d2, mode=STPModeChoices.MSTP)
 
     def test_device_id(self):
-        self.assertEqual(
-            STPConfigFilterSet({"device_id": [self.d1.pk]}, self.queryset).qs.count(), 1
-        )
+        self.assertEqual(STPConfigFilterSet({"device_id": [self.d1.pk]}, self.queryset).qs.count(), 1)
 
     def test_device_name(self):
-        self.assertEqual(
-            STPConfigFilterSet({"device": [self.d2.name]}, self.queryset).qs.count(), 1
-        )
+        self.assertEqual(STPConfigFilterSet({"device": [self.d2.name]}, self.queryset).qs.count(), 1)
 
     def test_mode(self):
-        self.assertEqual(
-            STPConfigFilterSet({"mode": [STPModeChoices.MSTP]}, self.queryset).qs.count(), 1
-        )
+        self.assertEqual(STPConfigFilterSet({"mode": [STPModeChoices.MSTP]}, self.queryset).qs.count(), 1)
 
 
 class STPInterfaceFilterSetTest(TestCase):
@@ -68,18 +62,12 @@ class STPInterfaceFilterSetTest(TestCase):
         STPInterface.objects.create(interface=cls.i3, edge_port=True)
 
     def test_interface_id(self):
-        self.assertEqual(
-            STPInterfaceFilterSet({"interface_id": [self.i1.pk]}, self.queryset).qs.count(), 1
-        )
+        self.assertEqual(STPInterfaceFilterSet({"interface_id": [self.i1.pk]}, self.queryset).qs.count(), 1)
 
     def test_device_id_scopes_via_interface(self):
         self.assertEqual(self.queryset.count(), 3)
-        self.assertEqual(
-            STPInterfaceFilterSet({"device_id": [self.d1.pk]}, self.queryset).qs.count(), 2
-        )
-        self.assertEqual(
-            STPInterfaceFilterSet({"device_id": [self.d2.pk]}, self.queryset).qs.count(), 1
-        )
+        self.assertEqual(STPInterfaceFilterSet({"device_id": [self.d1.pk]}, self.queryset).qs.count(), 2)
+        self.assertEqual(STPInterfaceFilterSet({"device_id": [self.d2.pk]}, self.queryset).qs.count(), 1)
 
     def test_edge_port_and_guards(self):
         self.assertEqual(STPInterfaceFilterSet({"edge_port": True}, self.queryset).qs.count(), 2)
@@ -97,15 +85,11 @@ class LLDPConfigFilterSetTest(TestCase):
         LLDPConfig.objects.create(device=cls.d2, admin_status=LLDPAdminStatusChoices.TX_ONLY)
 
     def test_device_id(self):
-        self.assertEqual(
-            LLDPConfigFilterSet({"device_id": [self.d1.pk]}, self.queryset).qs.count(), 1
-        )
+        self.assertEqual(LLDPConfigFilterSet({"device_id": [self.d1.pk]}, self.queryset).qs.count(), 1)
 
     def test_admin_status(self):
         self.assertEqual(
-            LLDPConfigFilterSet(
-                {"admin_status": [LLDPAdminStatusChoices.TX_ONLY]}, self.queryset
-            ).qs.count(),
+            LLDPConfigFilterSet({"admin_status": [LLDPAdminStatusChoices.TX_ONLY]}, self.queryset).qs.count(),
             1,
         )
 
@@ -117,26 +101,16 @@ class LLDPInterfaceFilterSetTest(TestCase):
     def setUpTestData(cls):
         cls.d1 = create_test_device("sw1")
         cls.d2 = create_test_device("sw2")
-        LLDPInterface.objects.create(
-            interface=_iface(cls.d1, "ge-0/0/1"), admin_status=LLDPAdminStatusChoices.RX_ONLY
-        )
-        LLDPInterface.objects.create(
-            interface=_iface(cls.d1, "ge-0/0/2"), admin_status=LLDPAdminStatusChoices.DISABLED
-        )
-        LLDPInterface.objects.create(
-            interface=_iface(cls.d2, "ge-0/0/1"), admin_status=LLDPAdminStatusChoices.RX_ONLY
-        )
+        LLDPInterface.objects.create(interface=_iface(cls.d1, "ge-0/0/1"), admin_status=LLDPAdminStatusChoices.RX_ONLY)
+        LLDPInterface.objects.create(interface=_iface(cls.d1, "ge-0/0/2"), admin_status=LLDPAdminStatusChoices.DISABLED)
+        LLDPInterface.objects.create(interface=_iface(cls.d2, "ge-0/0/1"), admin_status=LLDPAdminStatusChoices.RX_ONLY)
 
     def test_device_id_scopes_via_interface(self):
-        self.assertEqual(
-            LLDPInterfaceFilterSet({"device_id": [self.d1.pk]}, self.queryset).qs.count(), 2
-        )
+        self.assertEqual(LLDPInterfaceFilterSet({"device_id": [self.d1.pk]}, self.queryset).qs.count(), 2)
 
     def test_admin_status(self):
         self.assertEqual(
-            LLDPInterfaceFilterSet(
-                {"admin_status": [LLDPAdminStatusChoices.RX_ONLY]}, self.queryset
-            ).qs.count(),
+            LLDPInterfaceFilterSet({"admin_status": [LLDPAdminStatusChoices.RX_ONLY]}, self.queryset).qs.count(),
             2,
         )
 
@@ -152,14 +126,10 @@ class DHCPSnoopingConfigFilterSetTest(TestCase):
         DHCPSnoopingConfig.objects.create(device=cls.d2, enabled=False)
 
     def test_device_id(self):
-        self.assertEqual(
-            DHCPSnoopingConfigFilterSet({"device_id": [self.d1.pk]}, self.queryset).qs.count(), 1
-        )
+        self.assertEqual(DHCPSnoopingConfigFilterSet({"device_id": [self.d1.pk]}, self.queryset).qs.count(), 1)
 
     def test_enabled(self):
-        self.assertEqual(
-            DHCPSnoopingConfigFilterSet({"enabled": True}, self.queryset).qs.count(), 1
-        )
+        self.assertEqual(DHCPSnoopingConfigFilterSet({"enabled": True}, self.queryset).qs.count(), 1)
 
 
 class DHCPSnoopingInterfaceFilterSetTest(TestCase):
@@ -176,18 +146,12 @@ class DHCPSnoopingInterfaceFilterSetTest(TestCase):
     def test_interface_id(self):
         target = DHCPSnoopingInterface.objects.first()
         self.assertEqual(
-            DHCPSnoopingInterfaceFilterSet(
-                {"interface_id": [target.interface_id]}, self.queryset
-            ).qs.count(),
+            DHCPSnoopingInterfaceFilterSet({"interface_id": [target.interface_id]}, self.queryset).qs.count(),
             1,
         )
 
     def test_device_id_scopes_via_interface(self):
-        self.assertEqual(
-            DHCPSnoopingInterfaceFilterSet({"device_id": [self.d1.pk]}, self.queryset).qs.count(), 2
-        )
+        self.assertEqual(DHCPSnoopingInterfaceFilterSet({"device_id": [self.d1.pk]}, self.queryset).qs.count(), 2)
 
     def test_trusted(self):
-        self.assertEqual(
-            DHCPSnoopingInterfaceFilterSet({"trusted": True}, self.queryset).qs.count(), 2
-        )
+        self.assertEqual(DHCPSnoopingInterfaceFilterSet({"trusted": True}, self.queryset).qs.count(), 2)

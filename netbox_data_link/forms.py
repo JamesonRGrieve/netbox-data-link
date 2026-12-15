@@ -46,9 +46,7 @@ class STPInterfaceForm(NetBoxModelForm):
 class LLDPConfigForm(NetBoxModelForm):
     device = DynamicModelChoiceField(queryset=Device.objects.all())
 
-    fieldsets = (
-        FieldSet("device", "admin_status", "transmit_interval", "hold_multiplier", name="LLDP"),
-    )
+    fieldsets = (FieldSet("device", "admin_status", "transmit_interval", "hold_multiplier", name="LLDP"),)
 
     class Meta:
         model = LLDPConfig
@@ -92,9 +90,7 @@ class DHCPSnoopingInterfaceForm(NetBoxModelForm):
 
 class STPConfigFilterForm(NetBoxModelFilterSetForm):
     model = STPConfig
-    device_id = DynamicModelMultipleChoiceField(
-        queryset=Device.objects.all(), required=False, label="Device"
-    )
+    device_id = DynamicModelMultipleChoiceField(queryset=Device.objects.all(), required=False, label="Device")
     mode = forms.MultipleChoiceField(choices=STPModeChoices, required=False)
     enabled = forms.NullBooleanField(required=False)
     tag = TagFilterField(STPConfig)
@@ -102,12 +98,8 @@ class STPConfigFilterForm(NetBoxModelFilterSetForm):
 
 class STPInterfaceFilterForm(NetBoxModelFilterSetForm):
     model = STPInterface
-    interface_id = DynamicModelMultipleChoiceField(
-        queryset=Interface.objects.all(), required=False, label="Interface"
-    )
-    device_id = DynamicModelMultipleChoiceField(
-        queryset=Device.objects.all(), required=False, label="Device"
-    )
+    interface_id = DynamicModelMultipleChoiceField(queryset=Interface.objects.all(), required=False, label="Interface")
+    device_id = DynamicModelMultipleChoiceField(queryset=Device.objects.all(), required=False, label="Device")
     edge_port = forms.NullBooleanField(required=False)
     bpdu_guard = forms.NullBooleanField(required=False)
     root_guard = forms.NullBooleanField(required=False)
@@ -116,41 +108,29 @@ class STPInterfaceFilterForm(NetBoxModelFilterSetForm):
 
 class LLDPConfigFilterForm(NetBoxModelFilterSetForm):
     model = LLDPConfig
-    device_id = DynamicModelMultipleChoiceField(
-        queryset=Device.objects.all(), required=False, label="Device"
-    )
+    device_id = DynamicModelMultipleChoiceField(queryset=Device.objects.all(), required=False, label="Device")
     admin_status = forms.MultipleChoiceField(choices=LLDPAdminStatusChoices, required=False)
     tag = TagFilterField(LLDPConfig)
 
 
 class LLDPInterfaceFilterForm(NetBoxModelFilterSetForm):
     model = LLDPInterface
-    interface_id = DynamicModelMultipleChoiceField(
-        queryset=Interface.objects.all(), required=False, label="Interface"
-    )
-    device_id = DynamicModelMultipleChoiceField(
-        queryset=Device.objects.all(), required=False, label="Device"
-    )
+    interface_id = DynamicModelMultipleChoiceField(queryset=Interface.objects.all(), required=False, label="Interface")
+    device_id = DynamicModelMultipleChoiceField(queryset=Device.objects.all(), required=False, label="Device")
     admin_status = forms.MultipleChoiceField(choices=LLDPAdminStatusChoices, required=False)
     tag = TagFilterField(LLDPInterface)
 
 
 class DHCPSnoopingConfigFilterForm(NetBoxModelFilterSetForm):
     model = DHCPSnoopingConfig
-    device_id = DynamicModelMultipleChoiceField(
-        queryset=Device.objects.all(), required=False, label="Device"
-    )
+    device_id = DynamicModelMultipleChoiceField(queryset=Device.objects.all(), required=False, label="Device")
     enabled = forms.NullBooleanField(required=False)
     tag = TagFilterField(DHCPSnoopingConfig)
 
 
 class DHCPSnoopingInterfaceFilterForm(NetBoxModelFilterSetForm):
     model = DHCPSnoopingInterface
-    interface_id = DynamicModelMultipleChoiceField(
-        queryset=Interface.objects.all(), required=False, label="Interface"
-    )
-    device_id = DynamicModelMultipleChoiceField(
-        queryset=Device.objects.all(), required=False, label="Device"
-    )
+    interface_id = DynamicModelMultipleChoiceField(queryset=Interface.objects.all(), required=False, label="Interface")
+    device_id = DynamicModelMultipleChoiceField(queryset=Device.objects.all(), required=False, label="Device")
     trusted = forms.NullBooleanField(required=False)
     tag = TagFilterField(DHCPSnoopingInterface)
